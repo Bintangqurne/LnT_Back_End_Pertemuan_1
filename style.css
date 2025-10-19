@@ -1,0 +1,299 @@
+/* Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Membuat padding dan border termasuk dalam total width/height element */
+    font-family: poppins, sans-serif;
+}
+
+body {
+    color: #333;
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto; /* Menempatkan konten di tengah halaman */
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef); /* Gradient lembut untuk background */
+    min-height: 100vh; /* Minimal tinggi 100% viewport height */
+}
+
+/* Styling untuk header */
+.header {
+    background: linear-gradient(135deg, #667eea 50%, #764ba2 100%); /* Gradient dari kiri atas ke kanan bawah */
+    color: black;
+    padding: 30px 20px;
+    border-radius: 0 0 10px 10px; /* Membuat sudut bawah melengkung */
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Bayangan untuk efek depth */
+    animation: slideDown 0.6s ease-out; /* Animasi slide dari atas saat load */
+}
+
+/* Animasi slide down untuk header */
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px); /* Mulai dari posisi 50px di atas */
+        opacity: 0; /* Mulai dengan transparan */
+    }
+    to {
+        transform: translateY(0); /* Berakhir di posisi normal */
+        opacity: 1; /* Berakhir dengan opacity penuh */
+    }
+}
+
+h1 {
+    text-align: center;
+    font-size: 40px;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Bayangan teks untuk efek depth */
+}
+
+h2 {
+    margin-top: 20px;
+    color: #2c3e50;
+    margin-bottom: 16px;
+    border-left: 4px solid #667eea; /* Garis accent di kiri */
+    padding-left: 16px; /* Jarak dari border kiri */
+    padding-bottom: 10px;
+    padding-top: 10px;
+    font-size: 20px;
+    transition: all 0.3s ease; /* Transisi smooth untuk semua perubahan dalam 0.3 detik */
+}
+
+h2:hover {
+    color: #667eea; /* Ubah warna saat hover */
+    padding-left: 24px; /* Geser sedikit ke kanan saat hover */
+}
+
+p {
+    line-height: 1.6; /* Jarak antar baris untuk readability */
+    text-align: justify;
+    animation: fadeIn 0.8s ease-in; /* Animasi fade in saat load */
+}
+
+/* Animasi fade in */
+@keyframes fadeIn {
+    from {
+        opacity: 0; /* Mulai transparan */
+    }
+    to {
+        opacity: 1; /* Berakhir dengan opacity penuh */
+    }
+}
+
+img {
+    width: 500px;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Bayangan lebih kuat */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transisi untuk transform dan shadow */
+}
+
+img:hover {
+    transform: scale(1.05); /* Perbesar gambar 5% saat hover */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25); /* Bayangan lebih dalam saat hover */
+}
+
+/* Styling untuk section konten */
+.intro, .schedule, .contact {
+    background-color: white;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Transisi untuk efek hover */
+}
+
+.intro:hover, .schedule:hover, .contact:hover {
+    transform: translateY(-5px); /* Naikkan element 5px saat hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Bayangan lebih dalam saat hover */
+}
+
+.center img {
+    display: block;
+    margin: 20px auto;
+}
+
+/* Styling untuk link */
+a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease; /* Transisi smooth untuk perubahan warna */
+    position: relative; /* Untuk positioning pseudo-element */
+}
+
+/* Underline animation untuk link */
+a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #764ba2;
+    transition: width 0.3s ease; /* Transisi untuk animasi underline */
+}
+
+a:hover::after {
+    width: 100%; /* Underline melebar dari 0 ke 100% saat hover */
+}
+
+a:hover {
+    color: #764ba2;
+}
+
+hr {
+    border: none;
+    border-top: 2px solid #eee;
+    margin: 30px 0;
+    opacity: 0.6; /* Transparansi 60% */
+}
+
+/* Styling untuk tabel */
+table {
+    width: 100%;
+    border-collapse: collapse; /* Menggabungkan border cells */
+    margin-top: 10px;
+    background-color: white;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden; /* Menyembunyikan overflow untuk border-radius */
+}
+
+th {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%); /* Gradient untuk header table */
+    color: white;
+    padding: 12px;
+    text-align: left;
+    font-weight: bold;
+    text-transform: uppercase; /* Kapitalisasi semua huruf */
+    letter-spacing: 1px; /* Jarak antar huruf */
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+}
+
+tr {
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Transisi untuk hover effect */
+}
+
+tr:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.01); /* Sedikit perbesar row saat hover */
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* Styling untuk form */
+form {
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transisi untuk focus effect */
+}
+
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+    outline: none; /* Hilangkan default outline */
+    border-color: #667eea; /* Ubah warna border saat focus */
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); /* Glow effect saat focus */
+}
+
+/* Styling untuk button */
+button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer; /* Ubah cursor jadi pointer */
+    transition: all 0.3s ease; /* Transisi untuk semua properti yang berubah */
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%); /* Reverse gradient */
+    transform: scale(1.05); /* Perbesar button 5% */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* Bayangan lebih dalam */
+}
+
+button:active {
+    transform: scale(0.98); /* Kecilkan sedikit saat diklik untuk efek press/hover */
+}
+
+/* Styling untuk footer */
+.footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 10px 10px 0 0; /* Sudut atas melengkung */
+    margin-top: 40px;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1); /* Bayangan ke atas */
+    text-align: center;
+}
+
+.footer-content p {
+    margin: 8px 0;
+    text-align: center; /* Override text-align justify dari p */
+}
+
+.social-links {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.social-links a {
+    color: #667eea;
+    margin: 0 5px;
+    transition: color 0.3s ease, transform 0.2s ease; /* Transisi untuk hover */
+    display: inline-block; /* Agar transform bekerja */
+}
+
+.social-links a:hover {
+    color: #ffffff;
+    transform: translateY(-2px); /* Naikkan link 2px saat hover */
+}
+
+/* Contoh Responsive untuk mobile */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    h1 {
+        font-size: 28px;
+    }
+    
+    img {
+        width: 100%; /* Gambar full width di mobile */
+        max-width: 400px;
+    }
+    
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 8px;
+    }
+}
